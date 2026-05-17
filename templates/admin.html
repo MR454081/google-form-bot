@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+
+    <style>
+
+        body{
+            font-family:Arial;
+            background:#eef2f7;
+            padding:40px;
+        }
+
+        .card{
+            background:white;
+            width:90%;
+            margin:auto;
+            padding:30px;
+            border-radius:20px;
+            box-shadow:0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        h1{
+            text-align:center;
+            color:#2563eb;
+        }
+
+        .stats{
+            display:flex;
+            justify-content:space-around;
+            margin:30px 0;
+            font-size:22px;
+            font-weight:bold;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:30px;
+        }
+
+        th, td{
+            border:1px solid #ddd;
+            padding:12px;
+            text-align:left;
+        }
+
+        th{
+            background:#2563eb;
+            color:white;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="card">
+
+        <h1>Admin Dashboard</h1>
+
+        <div class="stats">
+
+            <div>Total Users: {{ users }}</div>
+
+            <div>Total Bot Runs: {{ bots }}</div>
+
+<br><br>
+
+<a href="/admin-blog" style="
+    text-decoration:none;
+    background:#2563eb;
+    color:white;
+    padding:12px 25px;
+    border-radius:10px;
+    font-weight:bold;
+">
+    Add Blog
+</a>
+
+        </div>
+
+
+        <h2>Customer Information</h2>
+
+        <table>
+
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Password</th>
+            </tr>
+
+            {% for user in customers %}
+
+            <tr>
+
+                <td>{{ user[0] }}</td>
+
+                <td>{{ user[1] }}</td>
+
+                <td>{{ user[2] }}</td>
+
+                <td>{{ user[3] }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+<div style="
+    text-align:center;
+    margin-top:30px;
+    margin-bottom:30px;
+">
+
+    <a href="/" style="
+        text-decoration:none;
+        background:#2563eb;
+        color:white;
+        padding:12px 25px;
+        border-radius:10px;
+        font-weight:bold;
+    ">
+        Home
+    </a>
+
+</div>
+</body>
+</html>

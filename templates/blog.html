@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Blog</title>
+
+    <style>
+
+        body{
+            font-family:Arial;
+            background:#eef2f7;
+            padding:50px;
+        }
+
+        h1{
+            text-align:center;
+            color:#2563eb;
+            margin-bottom:50px;
+        }
+
+        .container{
+            display:flex;
+            gap:30px;
+            justify-content:center;
+            flex-wrap:wrap;
+        }
+
+        .card{
+            width:300px;
+            background:white;
+            padding:25px;
+            border-radius:20px;
+            box-shadow:0 8px 20px rgba(0,0,0,0.08);
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Latest Blogs</h1>
+
+    <div class="container">
+
+        {% for blog in blogs %}
+
+        <div class="card">
+
+            <h2>{{ blog[1] }}</h2>
+
+            <p>{{ blog[2] }}</p>
+
+            <br><br>
+
+            <a href="/delete-blog/{{ blog[0] }}" style="
+                color:red;
+                text-decoration:none;
+                font-weight:bold;
+            ">
+                Delete Blog
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <br><br>
+
+    <center>
+
+        <a href="/" style="
+            text-decoration:none;
+            color:#2563eb;
+            font-weight:bold;
+        ">
+            ← Home
+        </a>
+
+    </center>
+
+</body>
+
+</html>

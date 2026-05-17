@@ -1,0 +1,85 @@
+<a href="/">Home</a>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bot History</title>
+
+    <style>
+
+        body{
+            font-family:Arial;
+            background:#f8fafc;
+            padding:40px;
+        }
+
+        h1{
+            text-align:center;
+            color:#2563eb;
+            margin-bottom:30px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+            box-shadow:0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        th, td{
+            padding:15px;
+            border:1px solid #ddd;
+            text-align:left;
+        }
+
+        th{
+            background:#2563eb;
+            color:white;
+        }
+
+        a{
+            display:block;
+            text-align:center;
+            margin-top:30px;
+            text-decoration:none;
+            color:#2563eb;
+            font-weight:bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Bot History</h1>
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Form URL</th>
+            <th>Responses</th>
+        </tr>
+
+        {% for row in records %}
+
+        <tr>
+
+            <td>{{ row[0] }}</td>
+
+            <td>{{ row[1] }}</td>
+
+            <td>{{ row[2] }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <a href="/dashboard">
+        Back to Dashboard
+    </a>
+
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background: linear-gradient(135deg,#eef2f7,#dbeafe);
+            min-height:100vh;
+        }
+
+        .navbar{
+            background:white;
+            padding:20px 50px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            box-shadow:0 2px 15px rgba(0,0,0,0.08);
+        }
+
+        .logo{
+            font-size:28px;
+            font-weight:bold;
+            color:#2563eb;
+        }
+
+        .logout{
+            text-decoration:none;
+            background:#ef4444;
+            color:white;
+            padding:12px 20px;
+            border-radius:10px;
+        }
+
+        .container{
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            min-height:80vh;
+        }
+
+        .card{
+            background:white;
+            width:700px;
+            padding:50px;
+            border-radius:25px;
+            box-shadow:0 15px 35px rgba(0,0,0,0.1);
+            text-align:center;
+        }
+
+        .card h1{
+            color:#111827;
+            margin-bottom:15px;
+            font-size:38px;
+        }
+
+        .card p{
+            color:#6b7280;
+            margin-bottom:40px;
+            font-size:18px;
+        }
+
+        .buttons{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:20px;
+        }
+
+        .btn{
+            text-decoration:none;
+            background:#2563eb;
+            color:white;
+            padding:18px;
+            border-radius:15px;
+            font-size:18px;
+            font-weight:bold;
+            transition:0.3s;
+        }
+
+        .btn:hover{
+            transform:translateY(-3px);
+        }
+
+        .history{
+            background:#10b981;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="navbar">
+
+        <div class="logo">
+            Google Form Bot
+        </div>
+
+        <a href="/" class="logout">
+            Logout
+        </a>
+
+    </div>
+
+
+    <div class="container">
+
+        <div class="card">
+
+            <h1>Welcome Back 👋</h1>
+
+            <p>
+                Manage your automation tools from one dashboard
+            </p>
+
+            <div class="buttons">
+
+                <a href="/botpage" class="btn">
+                    Start Bot
+                </a>
+
+                <a href="/history" class="btn history">
+                    Bot History
+                 </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
