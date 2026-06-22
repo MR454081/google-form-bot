@@ -19,8 +19,6 @@ def run_google_bot(form_url, total):
     chrome_options.add_argument("--disable-dev-shm-usage")
     chrome_options.add_argument("--disable-gpu")
 
-    chrome_options.binary_location = "/usr/bin/chromium"
-
     driver = webdriver.Chrome(
         service=Service(ChromeDriverManager().install()),
         options=chrome_options
