@@ -14,6 +14,13 @@ def run_google_bot(form_url, total):
 
     chrome_options = Options()
 
+    chrome_options.add_argument("--headless=new")
+    chrome_options.add_argument("--no-sandbox")
+    chrome_options.add_argument("--disable-dev-shm-usage")
+    chrome_options.add_argument("--disable-gpu")
+
+    chrome_options.binary_location = "/usr/bin/chromium"
+
     driver = webdriver.Chrome(
         service=Service(ChromeDriverManager().install()),
         options=chrome_options
@@ -31,8 +38,6 @@ def run_google_bot(form_url, total):
 
             time.sleep(3)
 
-
-            # Radio buttons select karo
             radio_groups = driver.find_elements(
                 By.CSS_SELECTOR,
                 "div[role='radiogroup']"
@@ -49,8 +54,6 @@ def run_google_bot(form_url, total):
                     random.choice(options).click()
                     time.sleep(1)
 
-
-            # Submit button click karo
             submit_button = wait.until(
                 EC.element_to_be_clickable(
                     (
@@ -64,11 +67,10 @@ def run_google_bot(form_url, total):
 
             print("Submitted Successfully")
 
-            time.sleep(random.randint(3,5))
+            time.sleep(random.randint(3, 5))
 
         except Exception as e:
 
             print("Error:", e)
-
 
     driver.quit()
